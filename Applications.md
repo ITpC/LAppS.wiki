@@ -1,3 +1,6 @@
+# Basics
+  Right now there is only one interface for LAppS applications available: the applications reacting on clients requests. There are two protocols available for these applications in LAppS: raw and [LAppS protocol](https://github.com/ITpC/LAppS/blob/master/LAppS_Protocol_Specification.md). Every LAppS application may run several copies of itself (instances). Every instance will have its own set of clients connected. There are no data shared between instances. These instances serve only as a scaleability measure, insuring that there is enough computing power provided to serve the clients requests. 
+
 # Skeleton
 
 Lua Applications running under LAppS are in fact Lua modules which must define several methods:
