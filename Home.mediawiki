@@ -4,9 +4,9 @@
 
 [[How to build (docker)]]
 
-[[Deployment variants]]
-
 [[Configuration]]
+
+[[Deployment variants]]
 
 [[Applications]]
 
