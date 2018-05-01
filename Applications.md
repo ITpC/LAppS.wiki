@@ -2,12 +2,18 @@
 
 Lua Applications running under LAppS are in fact Lua modules which must define several methods:
 
-  * onStart - called once on the application start
-  * onShutdown - called once on the application shutdown
-  * onMessage - called on every request to application from clients
-  * onDisconnect - called if client is disconnected
+  * **onStart** - called once on the application start
+  * **onShutdown** - called once on the application shutdown
+  * **onMessage** - called on every request to application from clients
+  * **onDisconnect** - called if client is disconnected
 
-LAppS supports two protocols for applications to communicate with clients: *raw* and *LAppS* 
+LAppS supports two protocols for applications to communicate with clients: *raw* and *LAppS*. The key difference between two protocols is reflected in *onMessage* arguments. 
+
+Both variants receive connection handler as a first argument, which must be used to respond later on.
+
+For the raw protocol the raw message received from client is passed as the third argument. As a second argument the message opcode is passed. 
+
+For the LAppS protocol, the client's message is validated to comply with LAppS protocol specification and if the validation successful the message passed as a third argument as an nljson object. The second argument represents the message type (see bellow)
 
 The minimal application skeleton looks like this (onMessage method is specific to *raw* protocol in this example):
 
@@ -77,6 +83,9 @@ nljson - is a module for encoding/decoding JSON objects to/from string represent
   * *nljson* **from_cbor**(*string*) - encodes given cbor vector represented by *string* into *nljson* object
   * *value_type* **find**(*nljson,string*)  - finds a value within *nljson* object  by its key (a *string* value) and returns a value of stored type. This may be a value of an integer,double,string type or the *nljson* object. If no item with given key was found a nil is returned.
   * *void* **traverse**(*nljson,callback*) - traversing through the *nljson* tree and calling a *callback* with 2 arguments for each item, - the key and its value.
+  * *string* **encode_pretty**(*nljson,[indent]*) - encode native nljson object as a JSON-string with optional indentation (default 2)
+  * *boolean* **empty**(*nljson*) - returns true if provided nljson object/array is empty, false otherwise.
+  * *string* **typename**(*nljson*) - returns name of the type for given nljson object. Returned values are: "null", "boolean","string","number","object","array".
 
 
 ## ws
