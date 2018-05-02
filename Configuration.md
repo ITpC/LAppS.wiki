@@ -69,7 +69,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
   * **directories** - this section defines relative path to applications root, their configuration, temporary directory and work directory. NOTE: only directories.applications is used now all other are ignored.
     * **direcories.applications** - relative path to the applications. The value of this configuration parameter is used in composing LUA_PATH environment variable together with the service name.
 
-  * **services** - key-value configuration of the applications. key is the application name ("echo" and "echo_lapps" in above example.
+  * **services** - key-value configuration of the applications. key is the application name ("echo" and "echo_lapps" in above example).
     * **internal** - must be always `false'. Internal apps are not yet supported.
     * **request_target** - the request target of WebSocket URI: wss://127.0.0.1/**echo**
     * **protocol** - the application protocol *raw* or *LAppS*
