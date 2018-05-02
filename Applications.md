@@ -7,7 +7,7 @@ Lua Applications running under LAppS are in fact Lua modules which must define s
 
   * **onStart** - called once on the application start
   * **onShutdown** - called once on the application shutdown
-  * **onMessage** - called on every request to application from clients
+  * **onMessage** - called on every request to application from clients. This method must block until response is send (if the response is required), otherwise next message will be queued.
   * **onDisconnect** - called if client is disconnected
 
 LAppS supports two protocols for applications to communicate with clients: *raw* and *LAppS*. The key difference between two protocols is reflected in *onMessage* arguments. 
