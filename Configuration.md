@@ -71,6 +71,6 @@ LAppS recognizes following environment variables, if those are not set in enviro
 
   * **services** - key-value configuration of the applications. key is the application name ("echo" and "echo_lapps" in above example).
     * **internal** - must be always `false'. Internal apps are not yet supported.
-    * **request_target** - the request target of WebSocket URI: wss://127.0.0.1/**echo**
+    * **request_target** - the request target of WebSocket URI: wss://127.0.0.1/**echo**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
     * **protocol** - the application protocol *raw* or *LAppS*
     * **instances** - number of in-parallel working exemplars of the application.
