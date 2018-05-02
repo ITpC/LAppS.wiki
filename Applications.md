@@ -91,5 +91,17 @@ nljson - is a module for encoding/decoding JSON objects to/from string represent
   * *string* **typename**(*nljson*) - returns name of the type for given nljson object. Returned values are: "null", "boolean","string","number","object","array".
 
 
-## ws
+## ws module API
+
+The **ws** pre-loaded module has only two methods: *send* and *close*. The interface of the methods depends on type of the protocol an application uses.
+
+  * *Interface for raw protocol*
+    * *boolean*,[*string*] **send**(*handler*,*opcode*,*string*) - on success only *true* is returned, on fail the *false* and the error message are returned. 
+      * *handler* - integer value received as an argument of onMessage method of your application.
+      * *opcode* -  WebSocket's opcode. The valid *opcode*-s are the 1 (TEXT) and 2 (BINARY). Any other opcodes will result in a failure as result of the call to this method.
+      * *string* - is the message you would like to send to the client. NOTE: Lua strings are capable of containing binary data. 
+    * *boolean*,[*string*] **close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail the *false* and the error message are returned
+      * *handler* - integer value received as an argument of onMessage method of your application.
+      * *close_code* - a valid WebSocket's close code as defined in RFC 6455.
+      * *string* - is an optional error message for close frame. 
 
