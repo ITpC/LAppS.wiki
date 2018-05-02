@@ -12,7 +12,6 @@ LAppS recognizes following environment variables, if those are not set in enviro
 
 ```json
 {
-  "listeners" : 3,  
   "ip" : "0.0.0.0",
   "port" : 5083,
   "workers": {
