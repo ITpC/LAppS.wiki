@@ -42,4 +42,28 @@ LAppS recognizes following environment variables, if those are not set in enviro
 
 ## lapps.json  - LAppS configuration file
 
+```json
+{
+  "directories" :  {
+     "applications" : "apps",
+     "app_conf_dir" : "etc",
+     "tmp": "tmp",
+     "workdir": "workdir"
+  },
+  "services" : {
+     "echo" : {
+       "internal" : false,
+       "request_target" : "/echo",
+       "protocol" : "raw",
+       "instances" : 3
+     },
+     "echo_lapps" : {
+       "internal" : false,
+       "request_target" : "/echo_lapps",
+       "protocol" : "LAppS",
+       "instances" : 3       
+     }
+  }
+}
+```
 
