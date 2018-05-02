@@ -10,4 +10,6 @@
 
 [[Applications]]
 
+[[An example of the application for LAppS protocol]]
+
 
