@@ -40,4 +40,6 @@ LAppS recognizes following environment variables, if those are not set in enviro
   * *auto_fragment* - Enable or disable auto-fragmentation of out messages. Not implemented yet.
   * *max_inbound_message_size* - Limit the size of inbound messages (in bytes). Not implemented yet.
 
+## lapps.json  - LAppS configuration file
+
 
