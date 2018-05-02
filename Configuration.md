@@ -12,6 +12,8 @@ LAppS recognizes following environment variables, if those are not set in enviro
 
 ```json
 {
+  "listeners" : 1,
+  "connection_weight": 0.7,
   "ip" : "0.0.0.0",
   "port" : 5083,
   "workers": {
@@ -28,7 +30,8 @@ LAppS recognizes following environment variables, if those are not set in enviro
   "max_inbound_message_size" : 300000
 }
 ```
-  * *listeners* - number of listeners to start.  Must be equal to amount of workers, or makes no sense. will be removed in next release.
+  * *listeners* - number of listeners to start. This attribute affects the speed of inbound connections acceptance.
+  * *connection_weight* - defines the connection weight in comparison to IOWorker's Event Queue size. This attribute affects internal load balancer, that chooses which IOWorker to use based on amount of connections vs event queue length.
   * *ip* - Interface to bind to.
   * *port* - Port to listen on.
   * *workers.workers* - number of IO workers.
