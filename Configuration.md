@@ -66,7 +66,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
   }
 }
 ```
-  * **directories** - this section defines relative path to applications root, their configuration, temporary directory and work directory. NOTE: only directories.applications is used now all other are ignored.
+  * **directories** - this section defines relative path to applications root, their configuration, temporary directory and work directory. NOTE: only *directories.applications* is used now, all others are ignored.
     * **direcories.applications** - relative path to the applications. The value of this configuration parameter is used in composing LUA_PATH environment variable together with the service name.
 
   * **services** - key-value configuration of the applications. key is the application name ("echo" and "echo_lapps" in above example).
