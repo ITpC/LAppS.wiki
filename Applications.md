@@ -104,4 +104,9 @@ The **ws** pre-loaded module has only two methods: *send* and *close*. The inter
       * *handler* - integer value received as an argument of onMessage method of your application.
       * *close_code* - a valid WebSocket's close code as defined in RFC 6455.
       * *string* - is an optional error message for close frame. 
+  * *Interface for LAppS protocol*
+    * *boolean*,[*string*] **send**(*handler*,*nljson*) - on success only *true* is returned, on fail the *false* and the error message are returned. 
+      * *handler* - integer value received as an argument of onMessage method of your application.
+      * *nljson* - an nljson object with the message as defined in LAppS protocol specification 1.0. This method validates the message you would like to send. Invalid messages will result in error upon execution of this method. The application might be shutdown for the reason of violating LAppS protocol.
+    * *boolean*,[*string*] **close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail the *false* and the error message are returned. This method behaves exactly the same for LAppS protocol as for raw protocol.
 
