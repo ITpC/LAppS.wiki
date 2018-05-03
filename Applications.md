@@ -77,7 +77,7 @@ There are two pre-loaded modules: *nljson*, *ws*.  You do not have to load them 
 
 nljson - is a module for encoding/decoding JSON objects to/from string representation. It does not decode JSON-strings into native Lua tables, instead it decodes it into userdata objects of nljson type. It is capable to encode Lua tables into nljson objects. The nljson objects can be easily and very efficiently converted to/from CBOR vectors. It acts as a replacement for Lua native tables giving the Lua applications a possibility to overcome 1GB memory limit.
 
-### nljson module API
+### functions
 
   * *nljson* **decode**(*string*) - decodes a *string* into *nljson* object
   * *nljson* **decode_file**(*filename*) - decodes a file, with the given *filename* into *nljson* object
@@ -91,7 +91,7 @@ nljson - is a module for encoding/decoding JSON objects to/from string represent
   * *string* **typename**(*nljson*) - returns name of the type for given nljson object. Returned values are: "null", "boolean","string","number","object","array".
 
 
-## ws module API
+## ws
 
 The **ws** pre-loaded module has only two methods: *send* and *close*. The interface of the methods depends on type of the protocol an application uses.
 
@@ -110,3 +110,11 @@ The **ws** pre-loaded module has only two methods: *send* and *close*. The inter
       * *nljson* - an nljson object with the message as defined in LAppS protocol specification 1.0. This method validates the message you would like to send. Invalid messages will result in error upon execution of this method. The application might be shutdown for the reason of violating LAppS protocol.
     * *boolean*,[*string*] **close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail the *false* and the error message are returned. This method behaves exactly the same for LAppS protocol as for raw protocol.
 
+## bcast
+
+The **bcast** pre-loaded module is available only for LAppS protocol. This module serves a purpose if broadcasting messages to clients.
+
+  * *boolean*[,*string*] **create**(*channel_id*) - create channel with provided channel id. On success returns *true*. If channel already exists, then this method returns false. Optionally a string with error message is returned, whenever the usage of this method is incorrect.
+  * *boolean*[,*string*] **subscribe**(*channel_id*, *handler*) - subscribes a client specified by IO-handler, to specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
+  * *boolean*[,*string*] **unsubscribe**(*channel_id*, *handler*) - unsubscribes a client specified by IO-handler, from specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
+  * *boolean*[,*string*] **send**(*channel_id*, message) - queues a broadcast message to specified channel. The `message' must be an nljson OON object. Sending to CCH is forbidden. Returns true if message is a valid OON object, with cid not equal 0 and the channel is exists, otherwise returns false. Optionally  returns an error message on incorrect usage of this method.
