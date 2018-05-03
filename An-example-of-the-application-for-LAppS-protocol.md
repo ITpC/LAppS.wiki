@@ -448,4 +448,5 @@ Two external libraries are used for client application: webix and cbor.js. The H
   </body>
 ```
 
-Do not forget to add an exclusion for https://127.0.0.1 self-signed certificate into Mozilla Firefox. This example will not work in SSL mode with Google Chrome (does not support self-signed certificates for websocket anymore)
+Do not forget to add an exclusion for https://127.0.0.1:5083 self-signed certificate into Mozilla Firefox. 
+In Google Chrome you have to use the https://127.0.0.1:5083/echo_lapps  URL first, then ADVANCED->PROCEED, and then load your client.html file.
