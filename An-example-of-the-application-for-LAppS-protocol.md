@@ -209,7 +209,8 @@ lapps_echo_methods["_request_w_params_method"]={
         "status" : 0,
         "error" : {
           "code" : -32602,
-          "message" : "there must be only one object inside the params array for method login(). This object must have two key/value pairs: { \"user\" : \"someusername\", \"password\" : \"somepassword\" }"
+          "message" : "there must be only one object inside the params array for method login(). \
+This object must have two key/value pairs: { \"user\" : \"someusername\", \"password\" : \"somepassword\" }"
         },
         "cid" : 0
       }]]);
@@ -237,7 +238,9 @@ lapps_echo_methods["_request_w_params_method"]={
     if(user_exists)
     then
       if(maps.logins[username] == password)
-      then -- generate authkey. it is a bad example of keys generation. do not use it in production. Do not use it ever. Im just lasy here.
+      then -- generate authkey. it is a bad example of keys generation. 
+           -- Do not use it in production. Do not use it ever. Im just lasy here.
+
         local authkey=math.random(4294967296);
         local idxkey=handler;
          maps.keys[tostring(idxkey)]=authkey;
@@ -264,7 +267,8 @@ lapps_echo_methods["_request_w_params_method"]={
 
     local authkey=nljson.find(params[1],"authkey");
     local current_session_authkey=nljson.find(maps.keys,handler);
-    if(authkey ~= nil) and (current_session_authkey ~=nil) and (authkey == current_session_authkey)
+    if (authkey ~= nil) and (current_session_authkey ~=nil) 
+       and (authkey == current_session_authkey)
     then
       local response=nljson.decode([[{
         "cid" : 0,
