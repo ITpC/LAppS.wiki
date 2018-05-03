@@ -286,7 +286,166 @@ This object must have two key/value pairs: { \"user\" : \"someusername\", \"pass
 }
 
 return lapps_echo_methods
-
     
 ```
 
+## Client Application
+
+Two external libraries are used for client application: webix and cbor.js. The HTML page with code is self-explanatory.
+
+```HTML
+    <body> 
+    <link rel="stylesheet" href="http://cdn.webix.com/edge/webix.css" type="text/css">
+    <script src="http://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <script src="cbor.js" type="text/javascript"></script>
+
+    <div id="chart" style="width:100%;height:300px;margin:3px"></div>
+
+    <script>
+      function now()
+      {
+        return Math.floor(Date.now() / 1000);
+      }
+
+      // globals
+      window["teststart"]=now();
+      window["testend"]=now();
+      window["secs_since_start"]=0;
+      window["roundtrips"]=0;
+      window["lapps"]={
+        authkey : 0
+      };
+
+      console.log("timestamp: "+now());
+
+      // initial data set for the chart
+
+      var dataset = [
+        { id:1, rps:0, second:0 }
+      ]
+
+      // the chart
+      webix.ui({
+        id:"barChart",
+        container:"chart",
+        view:"chart",
+        type:"bar",
+        value:"#rps#",
+        label:"#rps#",
+        radius:0,
+        gradient:"rising",
+        barWidth:40,
+        tooltip:{
+            template:"#rps#"
+        },
+        xAxis:{
+            title:"Ticking RPS",
+            template:"#second#",
+            lines: false
+        },
+        padding:{
+            left:10,
+            right:10,
+            top:50
+        },
+        data: dataset
+      });
+
+      // might be a dialog instead
+      var login = {
+        lapps : 1,
+        method: "login",
+        params: [
+          {
+            user : "admin",
+            password : "admin"
+          }
+        ]
+      };
+
+      // echo request
+      var echo= {
+        lapps : 1,
+        method: "echo",
+        params: [
+          { authkey : 0 },
+          [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
+        ]
+      };
+
+      // create a websocket
+      var websocket = new WebSocket("wss://127.0.0.1:5083/echo_lapps");
+      websocket.binaryType = "arraybuffer";
+
+      // on response
+      websocket.onmessage = function(event)
+      {
+        window.roundtrips=window.roundtrips+1;
+
+        window.testend=Date.now()/1000;
+        if((window.testend - window.teststart) >=1)
+        {
+          window.secs_since_start++;
+          console.log("secs since start: ["+ window.secs_since_start+"]");
+          window.teststart=window.testend;
+          $$("barChart").add({rps: window.roundtrips, second: window.secs_since_start});
+          window.roundtrips=0;
+          if(window.secs_since_start > 30 )
+          {
+            $$("barChart").remove($$("barChart").getFirstId());
+          }
+        }
+
+        // CBOR to native JavaScript object
+        var message = CBOR.decode(event.data);
+
+        // Verifying the channel
+        if(message.cid === 0)
+        {
+          if(message.status === 1)
+          {
+            if(window.lapps.authkey === 0)
+            {
+              if(typeof message.result[0].authkey !== "undefined") // authkey is arrived
+              {
+                window.lapps.authkey=message.result[0].authkey;
+                echo.params[0].authkey = window.lapps.authkey;
+                websocket.send(CBOR.encode(echo));
+              }
+              else
+              {
+                console.log("No authkey: "+JSON.stringify(message));
+              }
+            }
+            else websocket.send(CBOR.encode(echo));
+          }
+          else
+          {
+            //
+          }
+        }
+        else // OONs are just printed to console
+        {
+          console.log("OON: "+JSON.stringify(message));
+        }
+      };
+
+      // login on connection
+      websocket.onopen=function() 
+      {
+        console.log('is open');
+        window.teststart=Date.now()/1000;
+        websocket.send(CBOR.encode(login));        
+      }
+
+      // close connection if peer sent close frame
+      websocket.onclose=function()
+      {
+        console.log("is closed");
+      }
+    </script>
+      
+  </body>
+```
+
+Do not forget to add an exclusion for https://127.0.0.1 self-signed certificate into Mozilla Firefox. This example will not work in SSL mode with Google Chrome (does not support self-signed certificates for websocket anymore)
