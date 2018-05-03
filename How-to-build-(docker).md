@@ -26,6 +26,14 @@ One more step before we run it. Lets install LAppS somewhere:
 
 *docker run -it --rm --name myldev -h ldev -v /opt/lapps-builds/latest:/opt/lapps lapps:build  make install-examples clone-luajit clone-libressl*
 
+For any subsequent build you will need to run:
+
+```bash
+docker run -it --rm --name myldev -h ldev -v /opt/lapps-builds/latest:/opt/lapps lapps:build bash
+(cd ../ITCLib && git pull) && (cd ../ITCFramework && git pull) && (cd ../utils && git pull)
+git pull
+make install-examples clone-luajit clone-libressl
+```
 
 This command will install LAppS, related luajit-2.0.5 and libressl files as well an example app into /opt/lapps-build/latest/
 
