@@ -95,15 +95,15 @@ echo_lapps["onMessage"]=function(handler,msg_type, message)
             ws:close(handler,1003); -- WebSocket close code here. 1003 - "no comprende"
           end,
     [2] = function() -- a CN with params,  does not require any response.
-            local method=methods._cn_w_params_method[message.method] or echo.method_not_found;
+            local method=methods._cn_w_params_method[message.method] or echo_lapps.method_not_found;
             method(handler,message.params);
           end,
     [3] = function() -- requests without params are unsupported by this app
-            local method=echo.method_not_found;
+            local method=echo_lapps.method_not_found;
             method(handler);
           end,
     [4] = function()
-            local method=methods._request_w_params_method[message.method] or echo.method_not_found;
+            local method=methods._request_w_params_method[message.method] or echo_lapps.method_not_found;
             method(handler,message.params);
           end
   }
