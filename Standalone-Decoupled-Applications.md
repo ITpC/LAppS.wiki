@@ -50,3 +50,10 @@ end
 return time_broadcast;
 ```
  
+
+# API
+
+In addition to **bcast** and **nljson** module standalone apps have a special injected global function:
+
+  * *bool* **must_stop()** - this method returns true if LAppS wants to shutdown or stop the application. It is better to obey the wish of LAppS and do all necessary steps to shutdown the application. Otherwise LAppS will be unable to stop.
+
