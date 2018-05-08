@@ -10,6 +10,8 @@
 
 [[Applications]]
 
+[[Standalone/Decoupled Applications]]
+
 [[An example of the application for LAppS protocol]]
 
 
