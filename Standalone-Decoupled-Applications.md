@@ -55,5 +55,17 @@ return time_broadcast;
 
 In addition to **bcast** and **nljson** module standalone apps have a special injected global function:
 
+## must_stop()
+
   * *bool* **must_stop()** - this method returns true if LAppS wants to shutdown or stop the application. It is better to obey the wish of LAppS and do all necessary steps to shutdown the application. Otherwise LAppS will be unable to stop.
+
+## nap
+
+Module nap provides sleep methods for the application
+
+  * **usleep*(*microseconds*) - makes application to wait/sleep for amount of *microseconds*
+  * **usleep*(*nanoseconds*) - makes application to wait/sleep for amount of *nanoseconds*
+  * **usleep*(*seconds*)  - makes application to wait/sleep for amount of *seconds*
+
+    * *microseconds*, *nanoseconds*, *seconds* - must be a positive (unsigned) integer
 
