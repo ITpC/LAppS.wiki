@@ -18,16 +18,15 @@ LAppS recognizes following environment variables, if those are not set in enviro
   "port" : 5083,
   "workers": {
     "workers" : 3,
-    "max_connections" : 1000
+    "max_connections" : 1000,
+    "auto_fragment" : false
   },
   "tls" : true,
   "tls_certificates" : {
      "ca" : "/opt/lapps/etc/ssl/cert.pem",
      "cert" : "/opt/lapps/conf/ssl/cert.pem", 
      "key" : "/opt/lapps/conf/ssl/key.pem"
-  },
-  "auto_fragment" : true,
-  "max_inbound_message_size" : 300000
+  }
 }
 ```
   * *listeners* - number of listeners to start. This attribute affects the speed of inbound connections acceptance.
@@ -36,12 +35,11 @@ LAppS recognizes following environment variables, if those are not set in enviro
   * *port* - Port to listen on.
   * *workers.workers* - number of IO workers.
   * *workers.max_connections* - max connections per worker, exceeding connections will be declined.
+  * *workers.auto_fragment* - Enable or disable auto-fragmentation of outbound messages. 
   * *tls* - must be true if LAppS was build with tls support or false otherwise.
   * *tls_certificates.ca* - path to CA certificate provided by LibreSSL
   * *tls_certificates.cert* - path to certificate
   * *tls_certificates.key* - path to key file
-  * *auto_fragment* - Enable or disable auto-fragmentation of out messages. Not implemented yet.
-  * *max_inbound_message_size* - Limit the size of inbound messages (in bytes). Not implemented yet.
 
 ## lapps.json  - LAppS configuration file
 
@@ -64,7 +62,8 @@ LAppS recognizes following environment variables, if those are not set in enviro
        "internal" : false,
        "request_target" : "/echo_lapps",
        "protocol" : "LAppS",
-       "instances" : 3       
+       "instances" : 3,
+       "max_inbound_message_size" : 1024
      }
   }
 }
@@ -77,3 +76,4 @@ LAppS recognizes following environment variables, if those are not set in enviro
     * **request_target** - the request target of WebSocket URI: wss://127.0.0.1/**echo**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
     * **protocol** - the application protocol *raw* or *LAppS*
     * **instances** - number of in-parallel working exemplars of the application.
+    * **max_inbound_message_size** - Limit the size of inbound messages (in bytes). Optional.
