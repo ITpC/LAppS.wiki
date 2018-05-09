@@ -51,7 +51,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
      "tmp": "tmp",
      "workdir": "workdir"
   },
-  "services" : [{
+  "services" : {
      "echo" : {
        "internal" : false,
        "request_target" : "/echo",
@@ -65,7 +65,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
        "instances" : 3,
        "max_inbound_message_size" : 1024
      }
-  }]
+  }
 }
 ```
   * **directories** - this section defines relative path to applications root, their configuration, temporary directory and work directory. NOTE: only *directories.applications* is used now, all others are ignored.
