@@ -29,17 +29,17 @@ LAppS recognizes following environment variables, if those are not set in enviro
   }
 }
 ```
-  * *listeners* - number of listeners to start. This attribute affects the speed of inbound connections acceptance.
-  * *connection_weight* - defines the connection weight in comparison to IOWorker's Event Queue size. This attribute affects internal load balancer, that chooses which IOWorker to use based on amount of connections vs event queue length.
-  * *ip* - Interface to bind to.
-  * *port* - Port to listen on.
-  * *workers.workers* - number of IO workers.
-  * *workers.max_connections* - max connections per worker, exceeding connections will be declined.
-  * *workers.auto_fragment* - Enable or disable auto-fragmentation of outbound messages. 
-  * *tls* - must be true if LAppS was build with tls support or false otherwise.
-  * *tls_certificates.ca* - path to CA certificate provided by LibreSSL
-  * *tls_certificates.cert* - path to certificate
-  * *tls_certificates.key* - path to key file
+  * **listeners** - number of listeners to start. This attribute affects the speed of inbound connections acceptance.
+  * **connection_weight** - defines the connection weight in comparison to IOWorker's Event Queue size. This attribute affects internal load balancer, that chooses which IOWorker to use based on amount of connections vs event queue length.
+  * **ip** - Interface to bind to.
+  * **port** - Port to listen on.
+  * **workers.workers** - number of IO workers.
+  * **workers.max_connections** - max connections per worker, exceeding connections will be declined.
+  * **workers.auto_fragment** - Enable or disable auto-fragmentation of outbound messages. **false** by default.
+  * **tls** - must be true if LAppS was build with tls support or false otherwise.
+  * **tls_certificates.ca** - path to CA certificate provided by LibreSSL
+  * **tls_certificates.cert** - path to certificate
+  * **tls_certificates.key** - path to key file
 
 ## lapps.json  - LAppS configuration file
 
