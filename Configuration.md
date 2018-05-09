@@ -18,7 +18,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
   "port" : 5083,
   "workers": {
     "workers" : 3,
-    "max_connections" : 1000,
+    "max_connections" : 10000,
     "auto_fragment" : false
   },
   "tls" : true,
