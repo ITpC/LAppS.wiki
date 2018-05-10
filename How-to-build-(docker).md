@@ -39,9 +39,9 @@ This command will install LAppS, related luajit-2.0.5 and libressl files as well
 
 ## Running the LAppS
 
-Lets make a separate clean container without anything we do not need. Download the [Dockerfile.lapps-runenv](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.lapps-runenv) file and run following command:
+Lets make a separate clean container without anything we do not need. Download the [Dockerfile.lapps-runenv](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.lapps-runenv.0.6.2) file and run following command:
 
-*docker build -t lapps:runenv -f Dockerfile.lapps-runenv .*
+*docker build -t lapps:runenv -f Dockerfile.lapps-runenv.0.6.2 .*
 
 *docker run -it --rm --name myrun -h lapps -p 5083:5083 -v /opt/lapps-builds/latest:/opt/lapps lapps:runenv env LD_LIBRARY_PATH=/opt/lapps/lib LUA_PATH="${LUA_PATH};/opt/lapps/apps/echo/?.lua" /opt/lapps/bin/lapps*
 
