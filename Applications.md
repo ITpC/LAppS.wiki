@@ -112,7 +112,7 @@ The **ws** pre-loaded module has only two methods: *send* and *close*. The inter
 
 ## bcast
 
-The **bcast** pre-loaded module is available only for LAppS protocol. This module serves a purpose if broadcasting messages to clients.
+The **bcast** pre-loaded module is available only for LAppS protocol. This module serves a purpose of broadcasting messages to clients.
 
   * *boolean*[,*string*] **create**(*channel_id*) - create channel with provided channel id. On success returns *true*. If channel already exists, then this method returns false. Optionally a string with error message is returned, whenever the usage of this method is incorrect.
   * *boolean*[,*string*] **subscribe**(*channel_id*, *handler*) - subscribes a client specified by IO-handler, to specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
