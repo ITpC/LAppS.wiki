@@ -66,5 +66,5 @@ docker build -t lapps:runenv -f Dockerfile.lapps-runenv.0.7.0 .
 Now we can start LAppS within docker:
 
 ```bash
-docker run -it --rm --name runenv -h lapps --network=host -v /opt/lapps-builds/latest:/opt/lapps lapps:runenv /opt/lapps/bin/lapps
+docker run -it --rm --name runenv -h lapps --network=host /opt/lapps/bin/lapps
 ```
