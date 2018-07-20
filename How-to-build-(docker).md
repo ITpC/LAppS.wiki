@@ -3,13 +3,28 @@
 1. Docker installed
 2. Docker daemon is running
 
+## Choose what CPUs to support in your build
+
+There are two options right now: making a build for CPUs with SSSE3 support (almost any CPU on the market) or build for CPUs with AVX2 support.
+
+The default [Dockerfile](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile) is with AVX2 support.
+The [Dockerfile.ssse3](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.ssse3) is with SSSE3 support.
+
+
 ## Build steps
 
 First we need a base docker image. This step is done only once and after you've got the base image lapps:luadev, you will not require to do this step anymore.
-Download [Dockerfile](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile) and place it somewhere. Change the directory to that *`somewhere'*. And then run the command:
+Download one of the above listed dockerfiles and place it somewhere. Change the directory to that *`somewhere'*. And then run one of two following commands (depends on a build type):
 
 
-*docker build -t lapps:luadev .*
+```bash
+docker build -t lapps:build -f dockerfiles/Dockerfile --force-rm .
+```
+
+or
+```bash
+docker build -t lapps:build.ssse3 -f dockerfiles/Dockerfile.ssse3 --force-rm .
+```
 
   
 This will create base image for your experimentation/development. Check it with **docker image ls** and you will see your base image with name *lapps* and tag *luadev* listed between the images.
