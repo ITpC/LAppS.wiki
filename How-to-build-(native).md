@@ -11,14 +11,15 @@
     git clone https://github.com/ITpC/ITCLib && \
     git clone https://github.com/ITpC/Framework && \
     git clone https://github.com/ITpC/LAppS
+    git clone https://github.com/ITpC/lar
 
 # Download and build LibreSSL
 
-Let suppose you are within `workspace' directory
+Assuming you are within the `workspace' directory
 
-     wget -d https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.7.2.tar.gz
-     tar xzvf libressl-2.7.2.tar.gz
-     cd libressl-2.7.2
+     wget -d https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.7.4.tar.gz
+     tar xzvf libressl-2.7.4.tar.gz
+     cd libressl-2.7.4
      ./configure --prefix=$(pwd)/../libressl
      make -j4 && make install
 
