@@ -97,4 +97,4 @@ LAppS recognizes following environment variables, if those are not set in enviro
     * **acl** - ACL settings for the service. 
     * **acl.policy** - default policy, available values: allow, deny
     * **acl.exclude** - array of ip addresses to exclude from policy.
-    * **preload** - an array of modules to preload before service starts. See [Internal modules] section for details.
+    * **preload** - an array of modules to preload before service starts. See [Internal Modules](https://github.com/ITpC/LAppS/wiki/InternalModules) section for details.
