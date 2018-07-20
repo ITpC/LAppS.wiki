@@ -19,8 +19,14 @@ LAppS recognizes following environment variables, if those are not set in enviro
   "workers": {
     "workers" : 3,
     "max_connections" : 10000,
-    "auto_fragment" : false
+    "auto_fragment" : false,
+    "preads" : 3
   },
+  "acl" : {
+    "policy" : "allow",
+    "exclude" : []
+  },
+  "lapps_config_auto_save" : true,
   "tls" : true,
   "tls_certificates" : {
      "ca" : "/opt/lapps/etc/ssl/cert.pem",
@@ -36,6 +42,9 @@ LAppS recognizes following environment variables, if those are not set in enviro
   * **workers.workers** - number of IO workers.
   * **workers.max_connections** - max connections per worker, exceeding connections will be declined.
   * **workers.auto_fragment** - Enable or disable auto-fragmentation of outbound messages. **false** by default.
+  * **workers.preads** - parallel reads (default value: 3)
+  * **acl.policy** - default ACL policy. Possible values: allow, deny (default value: allow). 
+  * **acl.exclude** - array of string values representing IP addresses of endpoints or networks excluded from default policy.
   * **tls** - must be true if LAppS was build with tls support or false otherwise.
   * **tls_certificates.ca** - path to CA certificate provided by LibreSSL
   * **tls_certificates.cert** - path to certificate
@@ -52,28 +61,39 @@ LAppS recognizes following environment variables, if those are not set in enviro
      "workdir": "workdir"
   },
   "services" : {
-     "echo" : {
-       "internal" : false,
-       "request_target" : "/echo",
-       "protocol" : "raw",
-       "instances" : 3
-     },
-     "echo_lapps" : {
-       "internal" : false,
-       "request_target" : "/echo_lapps",
-       "protocol" : "LAppS",
-       "instances" : 3,
-       "max_inbound_message_size" : 1024
-     }
+    "console": {
+      "acl": {
+        "exclude": [
+          "192.168.13.0/24"
+        ],
+        "policy": "deny"
+      },
+      "auto_start": true,
+      "instances": 1,
+      "internal": false,
+      "max_inbound_message_size": 2097152,
+      "preload": [
+        "time",
+        "murmur",
+        "pam_auth",
+        "mqr"
+      ],
+      "protocol": "LAppS",
+      "request_target": "/console"
+    }
   }
 }
+     
 ```
   * **directories** - this section defines relative path to applications root, their configuration, temporary directory and work directory. NOTE: only *directories.applications* is used now, all others are ignored.
     * **direcories.applications** - relative path to the applications. The value of this configuration parameter is used in composing LUA_PATH environment variable together with the service name.
 
-  * **services** - key-value configuration of the applications. key is the application name ("echo" and "echo_lapps" in above example).
+  * **services** - key-value configuration of the applications. key is the application name ("console" in above example).
     * **internal** - must be always `false'. Internal apps are not yet supported.
-    * **request_target** - the request target of WebSocket URI: wss://127.0.0.1/**echo**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
+    * **request_target** - the request target of WebSocket URI: wss://127.0.0.1/**console**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
     * **protocol** - the application protocol *raw* or *LAppS*
     * **instances** - number of in-parallel working exemplars of the application.
     * **max_inbound_message_size** - Limit the size of inbound messages (in bytes). Optional.
+    * **acl** - ACL settings for the service. 
+    * **acl.policy** - default policy, available values: allow, deny
+    * **acl.exclude** - array of ip addresses to exclude from policy.
