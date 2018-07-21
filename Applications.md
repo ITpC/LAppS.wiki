@@ -49,11 +49,11 @@ return time_broadcast;
   Reactive services are expected to comply to following interface:
   1. Provide methods **onStart(), onShutdown()** - without arguments
   2. For RAW protocol provide method **onMessage(handler,opcode, message)**, Where **handler** is a WebSocket handler - an integer value; **opcode** - WebSocket opcode (an integer value); **message** - lua string value sent by client (may contain binary data with opcode equal 2 - binary). 
-  3. For LAppS protocol provide method **onMessage(handler,msg_type, message)**. The only difference from above is the **msg_type** - an integer value from 1 to 4; and the **message** an [nljson_object](https://github.com/ITpC/LAppS/wiki/Embedded modules API): 
-    * - Client Notification
-    * - Client Notification with provided **params** attribute not empty
-    * - Request
-    * - Request with **params** attribute not empty
+  3. For LAppS protocol provide method **onMessage(handler,msg_type, message)**. The only difference from above is the **msg_type** - an integer value from 1 to 4; and the **message** an nljson_object [see Embedded modules API](https://github.com/ITpC/LAppS/wiki/Embedded modules API)
+    * Client Notification
+    * Client Notification with provided **params** attribute not empty
+    * Request
+    * Request with **params** attribute not empty
   4. onDisconnect(handler) - this method will be called when client is disconnected, and its handler will be provided for your service.
 
 Here is an example of a reactive service skeleton:
