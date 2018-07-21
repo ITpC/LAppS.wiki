@@ -12,8 +12,5 @@
 
 [[Embedded modules API]]
 
-[[Standalone/Decoupled Applications]]
-
-[[An example of the application for LAppS protocol]]
 
 
