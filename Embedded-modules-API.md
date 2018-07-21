@@ -45,3 +45,29 @@ The **bcast** pre-loaded module is available only for LAppS protocol and Standal
   * *boolean*[,*string*] **bcast:subscribe**(*channel_id*, *handler*) - subscribes a client specified by IO-handler, to specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
   * *boolean*[,*string*] **bcast:unsubscribe**(*channel_id*, *handler*) - unsubscribes a client specified by IO-handler, from specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
   * *boolean*[,*string*] **bcast:send**(*channel_id*, message) - queues a broadcast message to specified channel. The `message' must be an nljson OON object. Sending to CCH is forbidden. Returns true if message is a valid OON object, with cid not equal 0 and the channel is exists, otherwise returns false. Optionally  returns an error message on incorrect usage of this method.
+
+# nap
+
+Module nap provides sleep methods
+  * **nap_object** **nap:new()** - creates new instance of a nap object
+  * **nap:usleep*(*microseconds*) - makes application to wait/sleep for amount of *microseconds*
+  * **nap:nsleep*(*nanoseconds*) - makes application to wait/sleep for amount of *nanoseconds*
+  * **nap:sleep*(*seconds*)  - makes application to wait/sleep for amount of *seconds*
+
+    * *microseconds*, *nanoseconds*, *seconds* - must be a positive (unsigned) integer
+
+
+# murmur
+
+# pam_auth
+
+# time_now
+
+# mqr
+
+# Global Functions
+
+## must_stop()
+
+  * *bool* **must_stop()** - this method is available only for Standalone services. It returns true if LAppS wants to shutdown or stop the application. It is better to obey the wish of LAppS and do all necessary steps to shutdown the application. Otherwise LAppS will be unable to stop.
+
