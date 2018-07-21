@@ -50,9 +50,9 @@ The **bcast** pre-loaded module is available only for LAppS protocol and Standal
 
 Module nap provides sleep methods
   * **nap_object** **nap:new()** - creates new instance of a nap object
-  * **nap:usleep*(*microseconds*) - makes application to wait/sleep for amount of *microseconds*
-  * **nap:nsleep*(*nanoseconds*) - makes application to wait/sleep for amount of *nanoseconds*
-  * **nap:sleep*(*seconds*)  - makes application to wait/sleep for amount of *seconds*
+  * **nap_object:usleep*(*microseconds*) - makes application to wait/sleep for amount of *microseconds*
+  * **nap_object:nsleep*(*nanoseconds*) - makes application to wait/sleep for amount of *nanoseconds*
+  * **nap_object:sleep*(*seconds*)  - makes application to wait/sleep for amount of *seconds*
 
     * *microseconds*, *nanoseconds*, *seconds* - must be a positive (unsigned) integer
 
@@ -66,9 +66,28 @@ Is a MURMUR hash module (just a binding to C++ std::hash). It provides two metho
 
 # pam_auth
 
-# time_now
+ A PAM authentication module which has only one method:
+
+  * **boolean,[string] pam_auth:login(service, username, password)**, authenticate user with name stored in **username** with given **password** against **service**, where all 3 arguments are strings, and **service** is one of system-wide available (configured) authentication services, like *passwd*, *system-login*, *openldap*, whatever service you find configured in /etc/pam.d. 
+
+# time
+
+ This module consists only one function **time.now()** which returns UNIX time since epoch begin until now in milliseconds.
 
 # mqr
+
+  Module for inter-services communications within one server process. This module provides you with possibility to create and operate the low latency message queues, available for all services running on one LAppS node. This module provides following functions and methods:
+
+## Functions
+
+  * *mqr_object* **mqr.create(string)** - creates an **mqr_object** handler for sending/receiving messages, tagged with **string** value, this method always returns an **mqr_object** even if called subsequently. If queue with supplied name is already exists then it will not be create instead mqr_object of this queue will be returned. The only available type of messages for create queues are the **nljson_object**s.
+
+## Members
+
+  * *boolean, [string]* **mqr_object**:**post(nljson_object)** - returns *true* if nljson_object was successfully put into queue, otherwise *false* and the *string* with error message.
+  * *nljson_object* **mqr_object**:**recv()** - blocking receive of the nljson_object, or **nil** if error happens (like server goes down).
+  * *nljson_onject* **mqr_object**:**try_recv()** - non-blocking attempt to receive a message from queue. On success returns an nljson_object, on fail or empty queue returns **nil**
+
 
 # Global Functions
 
