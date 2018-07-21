@@ -59,6 +59,11 @@ Module nap provides sleep methods
 
 # murmur
 
+Is a MURMUR hash module (just a binding to C++ std::hash). It provides two methods:
+
+  1. **integer** **hashnum(value)**  returns integer hash calculated from **value**, where **value** is a string or an integer.
+  2. **string** **hashstr(value)** returns a 16 characters long string representation of a hex decimal number calculated from **value**, where **value** is a string or an integer.
+
 # pam_auth
 
 # time_now
