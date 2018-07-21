@@ -87,12 +87,12 @@ LAppS recognizes following environment variables, if those are not set in enviro
     * **direcories.applications** - relative path to the applications. The value of this configuration parameter is used in composing LUA_PATH environment variable together with the service name.
 
   * **services** - key-value configuration of the applications. key is the application name ("console" in above example).
-    * **services.<name>.internal** - must be always `false'. Internal apps are not yet supported.
-    * **services.<name>.request_target** - the request target of WebSocket URI: wss://127.0.0.1/**console**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
-    * **services.<name>.protocol** - the application protocol *raw* or *LAppS*
-    * **services.<name>.instances** - number of in-parallel working exemplars of the application.
-    * **services.<name>.max_inbound_message_size** - Limit the size of inbound messages (in bytes). Optional.
-    * **services.<name>.acl** - ACL settings for the service. 
-    * **services.<name>.acl.policy** - default policy, available values: allow, deny
-    * **services.<name>.acl.exclude** - array of ip addresses to exclude from policy.
-    * **services.<name>.preload** - an array of modules to preload before service starts. See [Internal Modules](https://github.com/ITpC/LAppS/wiki/Internal%20Modules) section for details.
+    * **services.{name}.internal** - must be always `false'. Internal apps are not yet supported.
+    * **services.{name}.request_target** - the request target of WebSocket URI: wss://127.0.0.1/**console**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
+    * **services.{name}.protocol** - the application protocol *raw* or *LAppS*
+    * **services.{name}.instances** - number of in-parallel working exemplars of the application.
+    * **services.{name}.max_inbound_message_size** - Limit the size of inbound messages (in bytes). Optional.
+    * **services.{name}.acl** - ACL settings for the service. 
+    * **services.{name}.acl.policy** - default policy, available values: allow, deny
+    * **services.{name}.acl.exclude** - array of ip addresses to exclude from policy.
+    * **services.{name}.preload** - an array of modules to preload before service starts. See [Internal Modules](https://github.com/ITpC/LAppS/wiki/Internal%20Modules) section for details.
