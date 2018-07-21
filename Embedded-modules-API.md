@@ -76,7 +76,7 @@ Is a MURMUR hash module (just a binding to C++ std::hash). It provides two metho
 
 # mqr
 
-  Module for inter-services communications within one server process. This module provides you with possibility to create and operate the low latency message queues, available for all services running on one LAppS node. This module provides following functions and methods:
+  Module for inter-services communications within one server process. This module provides you with possibility to create and operate the low latency message queues, available for all services running on one LAppS node. If you need to send/receive messages between LAppS nodes, then use available bindings to MQ Brokers like *RabbitMQ* or *mosquitto*, This module provides following functions and methods:
 
 ## Functions
 
