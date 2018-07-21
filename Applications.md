@@ -16,12 +16,12 @@ Here is an example service (time_broadcast) which may be found in examples folde
 time_broadcast={}
 time_broadcast.__index=time_broadcast
 
-time_broadcast["init"]=function()
+time_broadcast.init=function()
   bcast:create(1000);
-  time_broadcast["nap"]=nap:new();
+  time_broadcast.nap=nap:new();
 end
 
-time_broadcast["run"]=function()
+time_broadcast.run=function()
   print("running")
   local oon=nljson.decode([[{
       "cid" : 5,
@@ -48,32 +48,13 @@ return time_broadcast;
 
   Reactive services are expected to comply to following interface:
   1. Provide methods **onStart(), onShutdown()** - without arguments
-  2.1. For RAW protocol provide method **onMessage(handler,opcode, message)**, Where **handler** is a WebSocket handler - an integer value; **opcode** - WebSocket opcode (an integer value); **message** - lua string value sent by client (may contain binary data with opcode equal 2 - binary). 
-  2.2. For LAppS protocol provide method **onMessage(handler,msg_type, message)**. The only difference from above is the msg_type - an integer value from 1 to 4: 
+  2. For RAW protocol provide method **onMessage(handler,opcode, message)**, Where **handler** is a WebSocket handler - an integer value; **opcode** - WebSocket opcode (an integer value); **message** - lua string value sent by client (may contain binary data with opcode equal 2 - binary). 
+  3. For LAppS protocol provide method **onMessage(handler,msg_type, message)**. The only difference from above is the msg_type - an integer value from 1 to 4: 
     * - Client Notification
     * - Client Notification with provided **params** attribute not empty
     * - Request
     * - Request with **params** attribute not empty
-  3. onDisconnect(handler) - this method will be called when client is disconnected, and its handler will be provided for your service.
-
-# Skeleton
-
-Lua Applications running under LAppS are in fact Lua modules which must define several methods:
-
-  * **onStart** - called once on the application start. May never block indefinitely because the application will never start working otherwise.
-  * **onShutdown** - called once on the application shutdown. May never block indefinitely, because the application will never shutdown so the LAppS will never shutdown too.
-  * **onMessage** - called on every request to application from clients. This method must block until response is send (if the response is required), otherwise next message will be queued.
-  * **onDisconnect** - called if client is disconnected. May never block indefinitely.
-
-LAppS supports two protocols for applications to communicate with clients: *raw* and *LAppS*. The key difference between two protocols is reflected in *onMessage* arguments. 
-
-Both variants receive connection handler as a first argument, which must be used to respond later on.
-
-For the raw protocol the raw message received from client is passed as the third argument. As a second argument the message opcode is passed. 
-
-For the LAppS protocol, the client's message is validated to comply with LAppS protocol specification and if the validation successful the message passed as a third argument as an nljson object. The second argument represents the message type (see bellow)
-
-The minimal application skeleton looks like this (onMessage method is specific to *raw* protocol in this example):
+  4. onDisconnect(handler) - this method will be called when client is disconnected, and its handler will be provided for your service.
 
 
 ```lua
