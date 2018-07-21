@@ -1,5 +1,60 @@
 # Basics
-  Right now there is only one interface for LAppS applications available: the applications reacting on clients requests. There are two protocols available for these applications: raw and [LAppS protocol](https://github.com/ITpC/LAppS/blob/master/LAppS_Protocol_Specification.md). Every LAppS application may run several copies of itself (instances). Every instance will have its own set of clients connected. There are no data shared between instances. These instances serve only as a scaleability measure, insuring that there is enough computing power provided to serve the clients requests.
+  There are two interfaces for LAppS applications (hearafter **services**) are available: Standalone and Reactive. Every service may have several running copies (instances), all working in parallel on the same task.
+
+## Standalone
+
+  Standalone services are not communicating with clients directly. These services are LUA modules those run indefinitely (until shutdown is requested), and doing some jobs that may be required by other services.
+
+  These services are expected to comply with following interface:
+
+  1. Provide methods init() and run() with no arguments.
+  2. Call  must_stop() on regular basis to check if LAppS wants to shutdown.
+
+Here is an example service (time_broadcast) which may be found in examples folder of LAppS distribution (broadcasts string with time on CID 0).
+
+```lua
+time_broadcast={}
+time_broadcast.__index=time_broadcast
+
+time_broadcast["init"]=function()
+  bcast:create(1000);
+  time_broadcast["nap"]=nap:new();
+end
+
+time_broadcast["run"]=function()
+  print("running")
+  local oon=nljson.decode([[{
+      "cid" : 5,
+      "message" : [ "" ]
+  }]]);
+  while not must_stop()
+  do
+    time_broadcast.nap:usleep(1000000);
+    local timenow=os.time();
+    local timestr=os.date("%c",timenow);
+    oon.message[1]="Server time: "..timestr;
+    bcast:send(1000,oon);
+  end
+end
+
+return time_broadcast;
+```
+**NOTE**: Standalone services are declared in service descriptors or within lapps.json by setting value of the attribute  **internal** to *true*.
+
+## Reactive services
+
+  Reactive services are responding to clients requests, though NOT limited to request-response schema of communications if using [LAppS protocol](https://github.com/ITpC/LAppS/blob/master/LAppS_Protocol_Specification.md).
+  Every reactive service instance will have its own set of clinets. No clients are shared between these services. 
+
+  Reactive services are expected to comply to following interface:
+  1. Provide methods **onStart(), onShutdown()** - without arguments
+  2.1. For RAW protocol provide method **onMessage(handler,opcode, message)**, Where **handler** is a WebSocket handler - an integer value; **opcode** - WebSocket opcode (an integer value); **message** - lua string value sent by client (may contain binary data with opcode equal 2 - binary). 
+  2.2. For LAppS protocol provide method **onMessage(handler,msg_type, message)**. The only difference from above is the msg_type - an integer value from 1 to 4: 
+    * - Client Notification
+    * - Client Notification with provided **params** attribute not empty
+    * - Request
+    * - Request with **params** attribute not empty
+  3. onDisconnect(handler) - this method will be called when client is disconnected, and its handler will be provided for your service.
 
 # Skeleton
 
