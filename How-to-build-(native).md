@@ -1,5 +1,7 @@
 # Prerequisites
 
+* Linux (any distribution with 4.x kernel)
+* C++17
 * crypto++ (latest available for your distribution)
 * libressl (latest stable)
 * LuaJIT (latest available for your distribution)
