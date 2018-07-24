@@ -4,6 +4,8 @@ nljson - is a module for encoding/decoding JSON objects to/from string represent
 
 Hereafter any object of nljson type (a lua userdata), will be noted as *nljson_object*
 
+Basic access to elements of nljson_object is the same like in lua-tables (using [] and dot-walking).
+
 ## functions
 
   * *nljson_object* **nljson.decode**(*string*) - decodes a *string* and return an *nljson_object*
