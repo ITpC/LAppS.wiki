@@ -27,7 +27,7 @@ Assuming you are within the `workspace' directory
 
 # Build LAppS
 
-Let suppose you are within `workspace' directory
+Let's suppose you are within `workspace' directory
 
     cd LAppS
     make clean
