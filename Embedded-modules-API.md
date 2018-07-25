@@ -1,52 +1,52 @@
 # nljson
 
-nljson - is a module for encoding/decoding JSON objects to/from string representation. It does not decode JSON-strings into native Lua tables, instead it decodes it into userdata objects of nljson type. It is capable to encode Lua tables into nljson objects. The nljson objects can be easily and very efficiently converted to/from CBOR vectors. It acts as a replacement for Lua native tables giving the Lua applications a possibility to overcome 1GB memory limit.
+nljson - is a module for encoding/decoding JSON objects to/from a string representation. It does not decode JSON-strings into native Lua tables, instead, it decodes it into userdata objects of nljson type. It is capable of encoding Lua tables into nljson objects. The nljson objects can be easily and very efficiently converted to/from CBOR vectors. It acts as a replacement for Lua native tables giving the Lua applications the possibility to overcome the 1GB memory limit.
 
 Hereafter any object of nljson type (a lua userdata), will be noted as *nljson_object*
 
-Basic access to elements of nljson_object is the same like in lua-tables (using [] and dot-walking).
+Basic access to elements of nljson_object is the same as in lua-tables (using [] and dot-walking).
 
 ## functions
 
-  * *nljson_object* **nljson.decode**(*string*) - decodes a *string* and return an *nljson_object*
-  * *nljson_object* **nljson.decode_file**(*filename*) - decodes a file, with the given *filename* and return  an *nljson_object*
+  * *nljson_object* **nljson.decode**(*string*) - decodes a *string* and returns an *nljson_object*
+  * *nljson_object* **nljson.decode_file**(*filename*) - decodes a file, with the given *filename* and returns  an *nljson_object*
   * *string* **nljson.encode**(*nljson_object*) - encodes an *nljson_object* and returns *string*
-  * *string* **nljson.to_cbor**(*nljson_object*) - encodes a given *nljson_object* and return the CBOR vector (lua native string)
-  * *nljson_object* **nljson.from_cbor**(*string*) - encodes given cbor vector represented by *string* and return the *nljson_object*
-  * *value_type* **nljson.find**(*nljson_object,string*)  - finds a key within *nljson_object* represented by *string* and return a value. This may be a value of an integer, nil, double, string or the *nljson_object* type. If no item with given key was found a nil is returned.
+  * *string* **nljson.to_cbor**(*nljson_object*) - encodes a given *nljson_object* and returns the CBOR vector (lua native string)
+  * *nljson_object* **nljson.from_cbor**(*string*) - encodes given CBOR vector represented by *string* and returns the *nljson_object*
+  * *value_type* **nljson.find**(*nljson_object,string*)  - finds a key within *nljson_object* represented by *string* and returns a value. This may be a value of an integer, nil, double, string or the *nljson_object* type. If no item with given key was found a nil is returned.
   * *void* **nljson.traverse**(*nljson_object,callback*) - traversing through the *nljson_object* tree and calling a *callback* with 2 arguments for each item, - the key and its value.
   * *string* **nljson.encode_pretty**(*nljson_object,[indent]*) - encode native *nljson_object* as a JSON-string with optional indentation (default 2)
-  * *boolean* **nljson.empty**(*nljson_object*) - returns true if provided nljson_object is empty, false otherwise.
+  * *boolean* **nljson.empty**(*nljson_object*) - returns true if provided *nljson_object* is empty, false otherwise.
   * *string* **nljson.typename**(*nljson_object*) - returns name of the type for given *nljson_object*. Returns a string value: "null", "boolean","string","number","object","array".
 
 
 # ws
 
-The **ws** pre-loaded module has only two methods: *send* and *close*. The interface of the methods depends on type of the protocol an application uses.
+The **ws** pre-loaded module has only two methods: *send* and *close*. The interface of the methods depends on the type of protocol an application is using.
 
   * *Interface for raw protocol*
     * *boolean*,[*string*] **ws:send**(*handler*,*opcode*,*string*) - on success only *true* is returned, on fail the *false* and the error message are returned. 
       * *handler* - integer value received as an argument of onMessage method of your application.
       * *opcode* -  WebSocket's opcode. The valid *opcode*-s are the 1 (TEXT) and 2 (BINARY). Any other opcodes will result in a failure as result of the call to this method.
       * *string* - is the message you would like to send to the client. NOTE: Lua strings are capable of containing binary data. 
-    * *boolean*,[*string*] **ws:close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail the *false* and the error message are returned
+    * *boolean*,[*string*] **ws:close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail the *false* and an error message are returned.
       * *handler* - integer value received as an argument of onMessage method of your application.
       * *close_code* - a valid WebSocket's close code as defined in RFC 6455.
       * *string* - is an optional error message for close frame. 
   * *Interface for LAppS protocol*
-    * *boolean*,[*string*] **ws:send**(*handler*,*nljson_object*) - on success only *true* is returned, on fail the *false* and the error message are returned. 
+    * *boolean*,[*string*] **ws:send**(*handler*,*nljson_object*) - on success only *true* is returned, on fail *false* and the error message are returned. 
       * *handler* - integer value received as an argument of onMessage method of your application.
-      * *nljson* - an nljson object with the message as defined in LAppS protocol specification 1.0. This method validates the message you would like to send. Invalid messages will result in error upon execution of this method. The application might be shutdown for the reason of violating LAppS protocol.
-    * *boolean*,[*string*] **ws:close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail the *false* and the error message are returned. This method behaves exactly the same for LAppS protocol as for raw protocol.
+      * *nljson* - an nljson object with the message as defined in LAppS protocol specification 1.0. This method validates the message you would like to send. Invalid messages will result in an error upon execution of this method. The application might be shutdown for the reason of violating LAppS protocol.
+    * *boolean*,[*string*] **ws:close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail *false* and an error message are returned. This method behaves exactly the same for LAppS protocol as for raw protocol.
 
 # bcast
 
 The **bcast** pre-loaded module is available only for LAppS protocol and Standalone services. This module serves a purpose of broadcasting messages to the clients.
 
-  * *boolean*[,*string*] **bcast:create**(*channel_id*) - create channel with provided channel id. On success returns *true*. If channel already exists, then this method returns false. Optionally a string with error message is returned, whenever the usage of this method is incorrect.
-  * *boolean*[,*string*] **bcast:subscribe**(*channel_id*, *handler*) - subscribes a client specified by IO-handler, to specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
-  * *boolean*[,*string*] **bcast:unsubscribe**(*channel_id*, *handler*) - unsubscribes a client specified by IO-handler, from specified broadcast channel. Returns *true* on success. Returns false if channel does not exists. Optionally returns error message, if the usage of this method is incorrect.
-  * *boolean*[,*string*] **bcast:send**(*channel_id*, message) - queues a broadcast message to specified channel. The `message' must be an nljson OON object. Sending to CCH is forbidden. Returns true if message is a valid OON object, with cid not equal 0 and the channel is exists, otherwise returns false. Optionally  returns an error message on incorrect usage of this method.
+  * *boolean*[,*string*] **bcast:create**(*channel_id*) - create channel with provided channel id. On success returns *true*. If channel already exists, then this method returns *false*. Optionally a string with an error message is returned, whenever the usage of this method is incorrect.
+  * *boolean*[,*string*] **bcast:subscribe**(*channel_id*, *handler*) - subscribes a client specified by IO-handler, to specified broadcast channel. Returns *true* on success. Returns *false* if the channel does not exist. Optionally returns an error message, if the usage of this method is incorrect.
+  * *boolean*[,*string*] **bcast:unsubscribe**(*channel_id*, *handler*) - unsubscribes a client specified by IO-handler, from specified broadcast channel. Returns *true* on success. Returns *false* if the channel does not exist. Optionally returns an error message, if the usage of this method is incorrect.
+  * *boolean*[,*string*] **bcast:send**(*channel_id*, message) - queues a broadcast message to specified channel. The `message' must be an nljson OON object. Sending to CCH is forbidden. Returns true if the message is a valid OON object, with cid not equal 0 and the channel is exists, otherwise returns *false*. Optionally returns an error message on incorrect usage of this method.
 
 # nap
 
@@ -74,11 +74,11 @@ Is a MURMUR hash module (just a binding to C++ std::hash). It provides two metho
 
 # time
 
- This module consists only one function **time.now()** which returns UNIX time since epoch begin until now in milliseconds.
+ This module consists only one function **time.now()** which returns UNIX time since epoch begins until now in milliseconds.
 
 # mqr
 
-  Module for inter-services communications within one server process. This module provides you with possibility to create and operate the low latency message queues, available for all services running on one LAppS node. If you need to send/receive messages between LAppS nodes, then use available bindings to MQ Brokers like *RabbitMQ* or *mosquitto*, This module provides following functions and methods:
+  Module for inter-services communications within one server process. This module provides you with the possibility to create and operate low latency message queues, available for all services running on one LAppS node. If you need to send/receive messages between LAppS nodes, then use available bindings to MQ Brokers like *RabbitMQ* or *mosquitto*, This module provides the following functions and methods:
 
 ## Functions
 
@@ -95,5 +95,5 @@ Is a MURMUR hash module (just a binding to C++ std::hash). It provides two metho
 
 ## must_stop()
 
-  * *bool* **must_stop()** - this method is available only for Standalone services. It returns true if LAppS wants to shutdown or stop the application. It is better to obey the wish of LAppS and do all necessary steps to shutdown the application. Otherwise LAppS will be unable to stop.
+  * *bool* **must_stop()** - this method is available only for Standalone services. It returns true if LAppS wants to shut down or stop the application. It is better to obey the wish of LAppS and do all necessary steps to shut down the application. Otherwise, LAppS will be unable to stop.
 
