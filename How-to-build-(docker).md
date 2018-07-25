@@ -28,7 +28,7 @@ docker build -t lapps:build.ssse3 -f dockerfiles/Dockerfile.ssse3 --force-rm .
 ```
 
 
-Now we can build LAppS within this docker environment, depends on the build type you would run one of these two commands:
+Now we can build LAppS within this docker environment, depending on the build type you would run one of these two commands:
 
 ```bash
 docker run -it --rm --name myldev -h ldev -v /opt/lapps-builds/latest:/opt/lapps lapps:build bash
@@ -41,7 +41,7 @@ docker run -it --rm --name myldev -h ldev -v /opt/lapps-builds/latest:/opt/lapps
 
 These commands start the docker environment for your build and you will end up with a bash prompt of this environment.
 
-Now within this environment run one of two following commands (depends on your build type):
+Now within this environment run one of the two following commands (depends on your build type):
 
 ```bash
 ./inDockerBuild.sh
@@ -57,7 +57,7 @@ Above commands will build a deb file and place it into /opt/lapps-builds/latest/
 
 ## Running the LAppS
 
-Lets make a separate clean container without anything we do not need. Download the [Dockerfile.lapps-runenv.0.7.0](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.lapps-runenv.0.7.0) file and run following command:
+Lets make a separate clean container without anything excessive. Download the [Dockerfile.lapps-runenv.0.7.0](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.lapps-runenv.0.7.0) file and run following command:
 
 ```bash
 docker build -t lapps:runenv -f Dockerfile.lapps-runenv.0.7.0 .
