@@ -38,12 +38,12 @@ LAppS recognizes following environment variables, if those are not set in enviro
   * **connection_weight** - defines the connection weight in comparison to IOWorker's Event Queue size. This attribute affects internal load balancer, that chooses which IOWorker to use based on amount of connections vs event queue length.
   * **ip** - Interface to bind to.
   * **port** - Port to listen on.
-  * **workers.workers** - number of IO workers. This attributes is the number of parallel IO operations at a time.
+  * **workers.workers** - number of IO workers. This attribute is the number of parallel IO operations at a time.
   * **workers.max_connections** - max connections per worker, exceeding connections will be declined.
   * **workers.auto_fragment** - Enable or disable auto-fragmentation of outbound messages. **false** by default.
   * **acl.policy** - default ACL policy. Possible values: allow, deny (default value: allow). 
   * **acl.exclude** - array of string values representing IP addresses of endpoints or networks excluded from default policy.
-  * **tls** - must be true if LAppS was build with tls support or false otherwise.
+  * **tls** - must be true if LAppS was build with tls support, false otherwise.
   * **tls_certificates.ca** - path to CA certificate provided by LibreSSL
   * **tls_certificates.cert** - path to certificate
   * **tls_certificates.key** - path to key file
@@ -83,7 +83,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
 }
      
 ```
-  * **directories** - this section defines relative path to applications root, their configuration, temporary directory and work directory. NOTE: only *directories.applications* is used now, all others are ignored.
+  * **directories** - this section defines the relative path to applications root, their configuration, temporary directory and work directory. NOTE: only *directories.applications* is used now, all others are ignored.
     * **direcories.applications** - relative path to the applications. The value of this configuration parameter is used in composing LUA_PATH environment variable together with the service name.
 
   * **services** - key-value configuration of the applications. The key is the application name ("console" in above example), hearafter: **{name}**.
