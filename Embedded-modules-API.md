@@ -80,11 +80,11 @@ Is a MURMUR hash module (just a binding to C++ std::hash). It provides two metho
 
   Module for inter-services communications within one server process. This module provides you with the possibility to create and operate low latency message queues, available for all services running on one LAppS node. If you need to send/receive messages between LAppS nodes, then use available bindings to MQ Brokers like *RabbitMQ* or *mosquitto*, This module provides the following functions and methods:
 
-## Functions
+### Functions
 
   * *mqr_object* **mqr.create(string)** - creates an **mqr_object** handler for sending/receiving messages, tagged with **string** value, this method always returns an **mqr_object** even if called subsequently. If queue with supplied name is already exists then it will not be create instead mqr_object of this queue will be returned. The only available type of messages for create queues are the **nljson_object**s.
 
-## Members
+### Members
 
   * *boolean, [string]* **mqr_object**:**post(nljson_object)** - returns *true* if nljson_object was successfully put into queue, otherwise *false* and the *string* with error message.
   * *nljson_object* **mqr_object**:**recv()** - blocking receive of the nljson_object, or **nil** if error happens (like server goes down).
