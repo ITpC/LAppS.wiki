@@ -96,3 +96,23 @@ LAppS recognizes following environment variables, if those are not set in enviro
     * **services.{name}.acl.policy** - default policy, available values: allow, deny
     * **services.{name}.acl.exclude** - array of ip addresses to exclude from policy.
     * **services.{name}.preload** - an array of modules to preload before service starts. See [Internal Modules](https://github.com/ITpC/LAppS/wiki/Internal%20Modules) section for details.
+    * **services.{name}.extra_headers** - a JSON object representing a key-value map of additional HTTP headers, these will be provided to client on connection in additional to standard ones. 
+
+An example of a service configuration with with **extra_headers**
+
+```json
+"echo": {
+      "auto_start": true,
+      "instances": 1,
+      "internal": false,
+      "max_inbound_message_size": 16777216,
+      "preload": null,
+      "protocol": "raw",
+      "request_target": "/echo",
+      "extra_headers" : {
+        "Service" : "echo",
+        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains"
+      }
+}
+```
+
