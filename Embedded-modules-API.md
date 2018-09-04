@@ -1,3 +1,14 @@
+All bellow modules are embedded into LAppS and will be pre-loaded for your application conditionally or in some cases unconditionally. 
+
+Two modules will be pre-loaded unconditionally to your application/service: 
+  - **nljson**
+  - **nap**
+
+These two modules are available to both kind of application/services, to the Standalone ones and to reactive services.
+
+All other modules are conditionally pre-loaded into application/service, whenever it is configured in a service descriptor in lapps.json or in the deployment archive descriptor with **preload** attribute (an array of strings).
+
+
 # nljson
 
 nljson - is a module for encoding/decoding JSON objects to/from a string representation. It does not decode JSON-strings into native Lua tables, instead, it decodes it into userdata objects of nljson type. It is capable of encoding Lua tables into nljson objects. The nljson objects can be easily and very efficiently converted to/from CBOR vectors. It acts as a replacement for Lua native tables giving the Lua applications the possibility to overcome the 1GB memory limit.
