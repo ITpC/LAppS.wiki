@@ -1,16 +1,14 @@
-All bellow modules are embedded into LAppS and will be pre-loaded for your application conditionally or in some cases unconditionally. 
+All bellow modules are embedded into LAppS and will be pre-loaded into your service conditionally or in two cases unconditionally. 
 
-Two modules will be pre-loaded unconditionally to your application/service: 
+Two modules will be pre-loaded unconditionally into your service: 
   - **nljson**
   - **nap**
 
-These two modules are available to both kind of application/services, to the Standalone ones and to reactive services.
+These two modules are available to both kind of services (*Standalone and Reactive*).
 
-For Standalone services a global function "*boolean* **must_stop()**" is pre-loaded (see bellow).
+For Standalone services a global function "*boolean* **must_stop()**" is pre-loaded unconditionally as well (see bellow).
 
-
-
-All other modules are conditionally pre-loaded into application/service, whenever it is configured in a service descriptor in lapps.json or in the deployment archive descriptor with **preload** attribute (an array of strings).
+All other modules are conditionally pre-loaded into service, whenever it is configured in a service descriptor in **lapps.json** or in the deployment archive descriptor with **preload** attribute (an array of strings).
 
 
 # nljson
