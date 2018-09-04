@@ -6,6 +6,10 @@ Two modules will be pre-loaded unconditionally to your application/service:
 
 These two modules are available to both kind of application/services, to the Standalone ones and to reactive services.
 
+For Standalone services a global function "*boolean* **must_stop()**" is pre-loaded (see bellow).
+
+
+
 All other modules are conditionally pre-loaded into application/service, whenever it is configured in a service descriptor in lapps.json or in the deployment archive descriptor with **preload** attribute (an array of strings).
 
 
