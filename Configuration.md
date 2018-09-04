@@ -97,6 +97,7 @@ LAppS recognizes following environment variables, if those are not set in enviro
     * **services.{name}.acl.exclude** - array of ip addresses to exclude from policy.
     * **services.{name}.preload** - an array of modules to preload before service starts. See [Internal Modules](https://github.com/ITpC/LAppS/wiki/Internal%20Modules) section for details.
     * **services.{name}.extra_headers** - a JSON object representing a key-value map of additional HTTP headers, these will be provided to client on connection in additional to standard ones. 
+    * **services.{name}.depends** - a JSON array of strings consisting of subordinate service names. All the services listed in **depends** are to be started before the service providing **depends** attribute in the service description
 
 An example of a service configuration with with **extra_headers**
 
@@ -113,6 +114,32 @@ An example of a service configuration with with **extra_headers**
         "Service" : "echo",
         "Strict-Transport-Security" : "max-age=31536000; includeSubDomains"
       }
+}
+```
+
+An example of service dependencies. Service "echo_lapps" depends on service "time_broadcast". The "time_broadcast" service will be started by LAppS first.
+
+```json
+"services" :  "echo_lapps": {
+      "acl": {
+        "exclude": [],
+        "policy": "allow"
+      },
+      "auto_start": true,
+      "instances": 3,
+      "internal": false,
+      "max_inbound_message_size": 2097152,
+      "preload": [],
+      "protocol": "LAppS",
+      "request_target": "/echo_lapps",
+      "depends" : [ "time_broadcast" ]
+    },
+    "time_broadcast": {
+      "auto_start": true,
+      "instances": 1,
+      "internal": true,
+      "preload": null
+    }
 }
 ```
 
