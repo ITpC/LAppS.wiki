@@ -8,23 +8,28 @@
 
 # Clone the sources
 
+```bash
     mkdir workspace && cd workspace && \
     git clone https://github.com/ITpC/utils && \
     git clone https://github.com/ITpC/ITCLib && \
     git clone https://github.com/ITpC/Framework && \
     git clone https://github.com/ITpC/LAppS
     git clone https://github.com/ITpC/lar
+```
 
 # Download and build LibreSSL
 
 Assuming you are within the `workspace' directory
 
+Please download latest stable version here.
+
+```     
      wget -d https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.7.4.tar.gz
      tar xzvf libressl-2.7.4.tar.gz
      cd libressl-2.7.4
      ./configure --prefix=$(pwd)/../libressl
      make -j4 && make install
-
+```
 # Build LAppS
 
 Let's suppose you are within `workspace' directory
