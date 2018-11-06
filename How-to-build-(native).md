@@ -23,7 +23,7 @@ Assuming you are within the `workspace' directory
 
 Please download latest stable version here.
 
-```     
+```bash     
      wget -d https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.7.4.tar.gz
      tar xzvf libressl-2.7.4.tar.gz
      cd libressl-2.7.4
