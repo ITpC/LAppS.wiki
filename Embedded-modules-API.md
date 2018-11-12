@@ -1,14 +1,13 @@
 All bellow modules are embedded into LAppS and will be pre-loaded into your service conditionally or in two cases unconditionally. 
 
-Two modules will be pre-loaded unconditionally into your service: 
+One module will be pre-loaded unconditionally into your service: 
   - **nljson**
-  - **nap**
 
-These two modules are available to both kind of services (*Standalone and Reactive*).
+This module is available to both kind of services (*Standalone and Reactive*).
 
-For Standalone services a global function "*boolean* **must_stop()**" is pre-loaded unconditionally as well (see bellow).
+For the Standalone services a global function "*boolean* **must_stop()**" is pre-loaded unconditionally as well (see bellow).
 
-For Reactive services a **ws** module will be pre-loaded.
+For the Reactive services a **ws** module will be pre-loaded unconditionally.
 
 All other modules are conditionally pre-loaded into service, whenever it is configured in a service descriptor in **lapps.json** or in the deployment archive descriptor with **preload** attribute (an array of strings).
 
@@ -93,7 +92,7 @@ Is a MURMUR hash module (just a binding to C++ std::hash). It provides two metho
 
 # mqr
 
-  Module for inter-services communications within one server process. This module provides you with the possibility to create and operate low latency message queues, available for all services running on one LAppS node. If you need to send/receive messages between LAppS nodes, then use available bindings to MQ Brokers like *RabbitMQ* or *mosquitto*, This module provides the following functions and methods:
+  Module for inter-services communications within one server process. This module provides you with the possibility to create and operate low latency message queues, available for all services running on one LAppS node. If you need to send/receive messages between LAppS nodes, then use available bindings to MQ Brokers like *RabbitMQ* or *mosquitto*. This module provides the following functions and methods:
 
 ### Functions
 
