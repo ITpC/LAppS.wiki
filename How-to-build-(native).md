@@ -13,7 +13,7 @@
     git clone https://github.com/ITpC/utils && \
     git clone https://github.com/ITpC/ITCLib && \
     git clone https://github.com/ITpC/Framework && \
-    git clone https://github.com/ITpC/LAppS
+    git clone https://github.com/ITpC/LAppS && \
     git clone https://github.com/ITpC/lar
 ```
 
