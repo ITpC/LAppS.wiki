@@ -28,7 +28,8 @@ Basic access to elements of nljson_object is the same as in lua-tables (using []
   * *string* **nljson.to_cbor**(*nljson_object*) - encodes a given *nljson_object* and returns the CBOR vector (lua native string)
   * *nljson_object* **nljson.from_cbor**(*string*) - encodes given CBOR vector represented by *string* and returns the *nljson_object*
   * *value_type* **nljson.find**(*nljson_object,string*)  - finds a key within *nljson_object* represented by *string* and returns a value. This may be a value of an integer, nil, double, string or the *nljson_object* type. If no item with given key was found a nil is returned.
-  * *void* **nljson.traverse**(*nljson_object,callback*) - traversing through the *nljson_object* tree and calling a *callback* with 2 arguments for each item, - the key and its value.
+  * *void* **nljson.foreach**(*nljson_object,callback*) - calling the callback function for each pair in the *nljson_object* tree.
+  * *void* **nljson.traverse**(*nljson_object,callback*) - traversing through the *nljson_object* tree and calling a *callback* with 2 arguments for each item, - the key and its value. The difference with **nljson.foreach** is that **traverse** iterates through all the elements recursively.
   * *string* **nljson.encode_pretty**(*nljson_object,[indent]*) - encode native *nljson_object* as a JSON-string with optional indentation (default 2)
   * *boolean* **nljson.empty**(*nljson_object*) - returns true if provided *nljson_object* is empty, false otherwise.
   * *string* **nljson.typename**(*nljson_object*) - returns name of the type for given *nljson_object*. Returns a string value: "null", "boolean","string","number","object","array".
