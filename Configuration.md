@@ -55,7 +55,7 @@ There are some new options, available since 0.8.0, please beware that the bellow
   * **acl.exclude** - array of string values representing IP addresses of endpoints or networks excluded from default policy.
   * **tls** - must be true if LAppS was build with tls support, false otherwise.
   * **tls_client_version** - [added in 0.8.0], available options: 3 - TLSv1.2, any other value for TLSv1.3. Only effective for services which are using **cws** module.
-  * **tls_server_version** - [added in 0.8.0], available options: 3 - TLSv1.2, any other value for TLSv1.3. Does not affect **tls_client_version**.
+  * **tls_server_version** - [added in 0.8.0], available options: 3 - TLSv1.2, any other value for TLSv1.3. Does not affect **tls_client_version**. Be aware that you are probably going to need a real properly signed certificate, signed by known authority if you use TLS 1.3 if you are going to have browser clients. I could not force Firefox or Chrome to connect to the server with TLS 1.3 enabled with my self signed certificate (there may be some other reason for this issue though).
   * **tls_certificates.ca** - path to CA certificate provided by LibreSSL
   * **tls_certificates.cert** - path to certificate
   * **tls_certificates.key** - path to key file
