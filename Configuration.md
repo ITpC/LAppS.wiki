@@ -10,6 +10,8 @@ LAppS recognizes following environment variables, if those are not set in enviro
 
 ## ws.json - configuration file for WebSockets Server behavior
 
+There are some new options, available since 0.8.0, please beware that the bellow config file may include them. Read the options descriptions afterwards, the options which were added in 0.8.0 are tagged.
+
 ```json
 {
   "listeners" : 1,
@@ -19,7 +21,10 @@ LAppS recognizes following environment variables, if those are not set in enviro
   "workers": {
     "workers" : 3,
     "max_connections" : 10000,
-    "auto_fragment" : false
+    "auto_fragment" : false,
+    "max_poll_events" : 256,
+    "max_poll_wait_ms" : 10,
+    "max_inbounds_skip" : 50
   },
   "acl" : {
     "policy" : "allow",
@@ -27,6 +32,8 @@ LAppS recognizes following environment variables, if those are not set in enviro
   },
   "lapps_config_auto_save" : true,
   "tls" : true,
+  "tls_client_version" : 4,
+  "tls_server_version" : 4,
   "tls_certificates" : {
      "ca" : "/opt/lapps/etc/ssl/cert.pem",
      "cert" : "/opt/lapps/conf/ssl/cert.pem", 
@@ -41,9 +48,14 @@ LAppS recognizes following environment variables, if those are not set in enviro
   * **workers.workers** - number of IO workers. This attribute is the number of parallel IO operations at a time.
   * **workers.max_connections** - max connections per worker, exceeding connections will be declined.
   * **workers.auto_fragment** - Enable or disable auto-fragmentation of outbound messages. **false** by default.
+  * **workers.max_poll_events** - [added in 0.8.0], positive integer (int32_t max), tuning option for maximum amount of events pilled at once. Dictates the maximum amount of file descriptors the epoll() may put into poll vector. There is no reason to poll all the events at once. This is a trade-off between calling epoll() too many times and to fill the events array with too many values at once. IOWorker will loop through the all events it have received from epoll, some of which may already be outdated. 
+  * **max_poll_wait_ms** - [added in 0.8.0], positive integer (uint32_t max), trade-off between waiting in epoll() for available events (ignoring the new inbound connections in this time) and calling the epoll() multiple time thus switching the context from userland to kernel and back.
+  * **max_inbounds_skip** - [added in 0.8.0], positive integer (size_t), the default behavior of the IOWorkers, is to try and receive the new connections from inbound queue, however several thousands new connections per second may be pushed from the other side of this queue in this time. The value u will use here, will force the IOWorkers to abandon wait-less behavior once in a while [value], and retrieve outstanding inbound connections. 
   * **acl.policy** - default ACL policy. Possible values: allow, deny (default value: allow). 
   * **acl.exclude** - array of string values representing IP addresses of endpoints or networks excluded from default policy.
   * **tls** - must be true if LAppS was build with tls support, false otherwise.
+  * **tls_client_version** - [added in 0.8.0], available options: 3 - TLSv1.2, any other value for TLSv1.3. Only effective for services which are using **cws** module.
+  * **tls_server_version** - [added in 0.8.0], available options: 3 - TLSv1.2, any other value for TLSv1.3. Does not affect **tls_client_version**.
   * **tls_certificates.ca** - path to CA certificate provided by LibreSSL
   * **tls_certificates.cert** - path to certificate
   * **tls_certificates.key** - path to key file
