@@ -6,4 +6,8 @@
 * wolfssl (3.15.7)
 * LuaJIT (latest available for your distribution)
 
-# Please refer to Dockerfiles: [avx2](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.avx2), [avx](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.avx), [sse2](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.sse2), [ssse3](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.ssse3) for the build instructions, these files are self-explanatory and differ only for arch support flags.
+**Please refer to Dockerfiles, for the build instructions, these files are self-explanatory and differ only for arch support flags:** 
+  * [avx2](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.avx2), 
+  * [avx](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.avx),
+  * [sse2](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.sse2),
+  * [ssse3](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.ssse3) 
