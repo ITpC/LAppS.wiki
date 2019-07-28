@@ -17,4 +17,4 @@
 There are several scripts available to build the docker images with LAppS or images to build the LAppS deb packets or the LAppS runtime environment:
   * **runDockerBuild** - creates docker Ubuntu bionic image with all the required dependencies, builds the LAppS binaries and the deb packages.
   * **buildRunEnv.sh** - script to create Docker run-time environment
-  * **runLAppSEnv.sh** - start the Docker container with pre-installed LAppS packages.
+  * **runLAppSEnv.sh** - starts the Docker container with pre-installed LAppS packages.
