@@ -1,45 +1,9 @@
-# Prerequisites
+# Prerequisites for 0.8.0 and above
 
 * Linux (any distribution with 4.x kernel)
-* C++17 (GCC-5.4 and above)
-* crypto++ (latest available for your distribution, 7.0 is not supported)
-* libressl (latest stable)
+* C++17 (GCC-5.4 and above, GCC > 7 is recommended)
+* crypto++ (8.2 is recommended with GCC > 7, bionic binaries include all required libraries)
+* wolfssl (3.15.7)
 * LuaJIT (latest available for your distribution)
 
-# Clone the sources
-
-```bash
-    mkdir workspace && cd workspace && \
-    git clone https://github.com/ITpC/utils && \
-    git clone https://github.com/ITpC/ITCLib && \
-    git clone https://github.com/ITpC/Framework && \
-    git clone https://github.com/ITpC/LAppS && \
-    git clone https://github.com/ITpC/lar
-```
-
-# Download and build LibreSSL
-
-Assuming you are within the `workspace' directory
-
-Please download latest stable version here.
-
-```bash     
-     wget -d https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-2.7.4.tar.gz
-     tar xzvf libressl-2.7.4.tar.gz
-     cd libressl-2.7.4
-     ./configure --prefix=$(pwd)/../libressl
-     make -j4 && make install
-```
-# Build LAppS
-
-Let's suppose you are within `workspace' directory
-
-    cd LAppS
-    make clean
-    make -j4
-    make install
-    make clone-libressl
-
-The install and clone-libressl targets will populate /opt/lapps/{bin,etc,lib,share,man} with all required files.
-
-    
+# Please refer to Dockerfiles: [avx2](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.avx2), [avx](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.avx), [sse2](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.sse2), [ssse3](https://github.com/ITpC/LAppS/blob/master/dockerfiles/Dockerfile.bionic.ssse3) for the build instructions, these files are self-explanatory and differ only for arch support flags.
