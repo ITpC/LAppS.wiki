@@ -1,8 +1,6 @@
 =Welcome to the LAppS wiki!=
 
-[[How to build (native)]]
-
-[[How to build (docker)]]
+[[How to build]]
 
 [[Configuration]]
 
