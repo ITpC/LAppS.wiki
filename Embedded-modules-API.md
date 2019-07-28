@@ -37,7 +37,7 @@ Basic access to elements of nljson_object is the same as in lua-tables (using []
 
 # ws
 
-The **ws** pre-loaded module has only two methods: *send* and *close*. The interface of the methods depends on the type of protocol an application is using.
+**ws** is the server side mapping to LAppS WebSockets server API. It is a Lua pre-loaded module which has only two methods: *send* and *close*. The interface of the methods depends on the type of protocol an application is using.
 
   * *Interface for raw protocol*
     * *boolean*,[*string*] **ws:send**(*handler*,*opcode*,*string*) - on success only *true* is returned, on fail the *false* and the error message are returned. 
@@ -54,6 +54,37 @@ The **ws** pre-loaded module has only two methods: *send* and *close*. The inter
       * *nljson* - an nljson object with the message as defined in LAppS protocol specification 1.0. This method validates the message you would like to send. Invalid messages will result in an error upon execution of this method. The application might be shutdown for the reason of violating LAppS protocol.
     * *boolean*,[*string*] **ws:close**(*handler*, *close_code*[,*string*]) - on success only *true* is returned, on fail *false* and an error message are returned. This method behaves exactly the same for LAppS protocol as for raw protocol.
 
+# cws
+
+**cws** is the client WebSockets module, which has following public methods:
+  * *int [,string]* **cws:new(URI,callbacks)** - create new connection to WebSockets **URI**, and use the callbacks table to look for WebAPI methods. Return values are: an integer file descriptor, or nil. If file descriptor is nil, then error message is returned as well. Here is an example of usage:
+```lua
+    local sock, err_msg=cws:new(benchmark.target,
+    {
+      onopen=function(handler)
+        local result, errstr=cws:send(handler,benchmark.message,2);
+        if(not result)
+        then
+          print("Error on websocket send at handler "..handler..": "..errstr);
+        end
+      end,
+      onmessage=function(handler,message,opcode)
+        benchmark.meter();
+        cws:send(handler,message,opcode);
+      end,
+      onerror=function(handler, message)
+        print("Client WebSocket connection is failed for socketfd "..handler..". Error: "..message);
+      end,
+      onclose=function(handler)
+        print("Connection is closed for socketfd "..handler);
+      end
+    });
+```
+  * *boolean [,string]* **cws:send(file_descriptor, data, opcode)**
+    * **file_descriptor** is an integer received upon **cws:new** completion or provided by the callback **onmessage** method.  
+    * **data** - is a string
+    * **opcode - 1 or 2 (1 - TEXT, 2 - BINARY)
+  
 # bcast
 
 The **bcast** pre-loaded module is available only for LAppS protocol and Standalone services. This module serves a purpose of broadcasting messages to the clients.
