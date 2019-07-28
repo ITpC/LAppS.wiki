@@ -84,7 +84,15 @@ Basic access to elements of nljson_object is the same as in lua-tables (using []
     * **file_descriptor** is an integer received upon **cws:new** completion or provided by the callback **onmessage** method.  
     * **data** - is a string
     * **opcode - 1 or 2 (1 - TEXT, 2 - BINARY)
-  
+  * **cws::eventLoop()** -   blocking method to call periodically to poll the event queues. Usage:
+```lua
+  while not must_stop()
+  do
+    cws:eventLoop();
+  end
+```
+
+
 # bcast
 
 The **bcast** pre-loaded module is available only for LAppS protocol and Standalone services. This module serves a purpose of broadcasting messages to the clients.
