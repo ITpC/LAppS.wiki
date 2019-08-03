@@ -99,7 +99,7 @@ There are some new options, available since 0.8.0, please beware that the bellow
     * **direcories.applications** - relative path to the applications. The value of this configuration parameter is used in composing LUA_PATH environment variable together with the service name.
 
   * **services** - key-value configuration of the applications. The key is the application name ("console" in above example), hearafter: **{name}**.
-    * **services.{name}.internal** - It is replaced with **standalone** keyword. The values are **true** or **false**. Standalone services
+    * **services.{name}.internal** - It is replaced with **standalone** keyword since 0.9.0. The values are **true** or **false**. Please see [[Applications]] section for details on difference between standalone and reactive services
     * **services.{name}.request_target** - the request target of WebSocket URI: wss://127.0.0.1/**console**. Every application must have its own unique request target. Using the same target for different applications will result in undefined behavior. 
     * **services.{name}.protocol** - the application protocol *raw* or *LAppS*
     * **services.{name}.instances** - number of in-parallel working exemplars of the application.
