@@ -117,7 +117,7 @@ An example of a service configuration with with **extra_headers**
 "echo": {
       "auto_start": true,
       "instances": 1,
-      "internal": false,
+      "standalone": false,
       "max_inbound_message_size": 16777216,
       "preload": null,
       "protocol": "raw",
@@ -139,7 +139,7 @@ An example of service dependencies. Service "echo_lapps" depends on service "tim
       },
       "auto_start": true,
       "instances": 3,
-      "internal": false,
+      "standalone": false,
       "max_inbound_message_size": 2097152,
       "preload": [],
       "protocol": "LAppS",
@@ -149,7 +149,7 @@ An example of service dependencies. Service "echo_lapps" depends on service "tim
     "time_broadcast": {
       "auto_start": true,
       "instances": 1,
-      "internal": true,
+      "standalone": true,
       "preload": null
     }
 }
