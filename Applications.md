@@ -39,7 +39,7 @@ end
 
 return time_broadcast;
 ```
-**NOTE**: Standalone services are declared in service descriptors or within lapps.json by setting the value of the attribute  **internal** to *true*.
+**NOTE**: Standalone services are declared in service descriptors or within lapps.json by setting the value of the attribute  **standalone** to *true*.
 
 ## Reactive services
 
